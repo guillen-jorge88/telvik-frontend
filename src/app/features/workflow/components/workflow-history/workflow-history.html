@@ -4,11 +4,11 @@
   @for (log of logs(); track log.id) {
     <article class="log-card">
       <div class="log-header">
-        <span
-          ><strong>{{ log.fromState }}</strong> → <strong>{{ log.toState }}</strong></span
-        >
+        <span class="log-transition">
+          <strong>{{ log.fromState }}</strong> → <strong>{{ log.toState }}</strong>
+        </span>
         <span class="event-tag">{{ log.event }}</span>
-        <time [attr.datetime]="log.timestamp">{{ log.timestamp }}</time>
+        <time class="log-time" [attr.datetime]="log.timestamp">{{ log.timestamp }}</time>
       </div>
 
       <!-- Mostramos el payload enviado en esa transición para revisar el dato despachado. -->
