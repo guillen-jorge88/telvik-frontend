@@ -1,0 +1,43 @@
+<section class="workflow-page">
+  <header class="header">
+    <h1>Telvik Workflow Runner</h1>
+    <button type="button" [disabled]="loading()" (click)="createNewInstance()">
+      Nueva instancia (approval-request)
+    </button>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="alert-error">
+      {{ errorMessage() }}
+    </div>
+  }
+
+  @if (instance(); as current) {
+    <div class="status-card">
+      <p><strong>ID:</strong> {{ current.id }}</p>
+      <p><strong>Estado actual:</strong> {{ current.currentState }}</p>
+      @if (isFinalState()) {
+        <p class="final-badge">Flujo finalizado: no acepta más eventos.</p>
+      }
+    </div>
+
+    <div class="form-section">
+      <h2>Paso actual: {{ current.currentState }}</h2>
+      <app-dynamic-step-form
+        [schema]="stepSchema()"
+        [disabled]="loading() || isFinalState()"
+        [availableEvents]="availableEvents()"
+        (submitEvent)="handleDispatch($event)"
+      />
+    </div>
+
+    <div class="context-section">
+      <h3>Contexto acumulado</h3>
+      <pre>{{ current.context | json }}</pre>
+    </div>
+
+    <app-workflow-history [logs]="history()" />
+  } @else {
+    <p>Crea una instancia para comenzar el flujo.</p>
+  }
+</section>

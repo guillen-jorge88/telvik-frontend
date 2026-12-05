@@ -1,0 +1,20 @@
+<section class="history-panel">
+  <h3>Historial de transiciones ({{ logs().length }})</h3>
+
+  @for (log of logs(); track log.id) {
+    <article class="log-card">
+      <div class="log-header">
+        <span
+          ><strong>{{ log.fromState }}</strong> → <strong>{{ log.toState }}</strong></span
+        >
+        <span class="event-tag">{{ log.event }}</span>
+        <time [attr.datetime]="log.timestamp">{{ log.timestamp }}</time>
+      </div>
+
+      <!-- Mostramos el payload enviado en esa transición para revisar el dato despachado. -->
+      <pre class="log-payload">{{ log.payload | json }}</pre>
+    </article>
+  } @empty {
+    <p class="empty-state">Aún no se han registrado transiciones en esta instancia.</p>
+  }
+</section>
