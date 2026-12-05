@@ -1,0 +1,101 @@
+.workflow-page {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #1f2328;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #d8dee4;
+
+  h1 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  button {
+    padding: 0.5rem 0.95rem;
+    border-radius: 6px;
+    border: 1px solid #0969da;
+    background-color: #0969da;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background-color: #0858b9;
+    }
+
+    &:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.alert-error {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #f5c2c7;
+  background-color: #fff5f5;
+  color: #b42318;
+  font-size: 0.9rem;
+}
+
+.status-card {
+  padding: 0.85rem 1rem;
+  border-radius: 6px;
+  background-color: #f6f8fa;
+  border: 1px solid #d0d7de;
+  margin-bottom: 1.25rem;
+
+  p {
+    margin: 0.25rem 0;
+    font-size: 0.92rem;
+  }
+}
+
+.final-badge {
+  display: inline-block;
+  margin-top: 0.5rem !important;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background-color: #dafbe1;
+  color: #116329;
+  font-weight: 600;
+  font-size: 0.85rem !important;
+}
+
+.form-section,
+.context-section {
+  margin-top: 1.5rem;
+
+  h2,
+  h3 {
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+  }
+}
+
+.context-section pre {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  background-color: #fafafa;
+  border: 1px solid #d0d7de;
+  font-size: 0.85rem;
+  overflow-x: auto;
+}

@@ -5,26 +5,39 @@
         <label [for]="field.name">
           {{ field.label }}
           @if (field.required) {
-            <span>*</span>
+            <span class="required-mark">*</span>
           }
         </label>
 
         @switch (field.type) {
           @case ('number') {
-            <input [id]="field.name" type="number" [formControlName]="field.name" />
+            <input
+              [id]="field.name"
+              type="number"
+              class="field-input"
+              [formControlName]="field.name"
+            />
           }
           @case ('boolean') {
-            <input [id]="field.name" type="checkbox" [formControlName]="field.name" />
+            <label class="checkbox-row">
+              <input [id]="field.name" type="checkbox" [formControlName]="field.name" />
+              <span>Activado</span>
+            </label>
           }
           @case ('select') {
-            <select [id]="field.name" [formControlName]="field.name">
+            <select [id]="field.name" class="field-input" [formControlName]="field.name">
               @for (option of field.options ?? []; track option) {
                 <option [value]="option">{{ option }}</option>
               }
             </select>
           }
           @default {
-            <input [id]="field.name" type="text" [formControlName]="field.name" />
+            <input
+              [id]="field.name"
+              type="text"
+              class="field-input"
+              [formControlName]="field.name"
+            />
           }
         }
 
@@ -34,14 +47,21 @@
       </div>
     }
 
-    <div class="actions">
+    <div class="actions-row">
       @for (evt of availableEvents(); track evt) {
-        <button type="button" [disabled]="disabled()" (click)="onDispatch(evt)">
+        <button
+          type="button"
+          class="btn"
+          [class.btn--primary]="evt === 'SUBMIT' || evt === 'APPROVE'"
+          [class.btn--danger]="evt === 'REJECT'"
+          [disabled]="disabled()"
+          (click)="onDispatch(evt)"
+        >
           {{ evt }}
         </button>
       }
     </div>
   </form>
 } @else {
-  <p>No hay campos configurados para este paso.</p>
+  <p class="empty-step">No hay campos configurados para este paso.</p>
 }

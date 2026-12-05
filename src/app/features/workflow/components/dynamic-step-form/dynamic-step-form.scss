@@ -1,0 +1,21 @@
+.required-mark {
+  color: #cf222e;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.error-text {
+  color: #cf222e;
+  font-size: 0.82rem;
+}
+
+.empty-step {
+  color: #57606a;
+  margin: 0;
+}
