@@ -1,4 +1,4 @@
-import { inject, Service } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { StepFieldSchema, WorkflowEventName } from '../models/workflow-definition.model';
@@ -9,7 +9,7 @@ import { DispatchEventResponse, TransitionLog } from '../models/transition-log.m
  * Servicio HTTP encargado de comunicar el frontend Angular
  * con los endpoints del motor de flujos en NestJS.
  */
-@Service()
+@Injectable({ providedIn: 'root' })
 export class WorkflowApi {
   /* Inyectamos HttpClient con `inject()` y definimos la URL base del backend. */
   private readonly http = inject(HttpClient);
