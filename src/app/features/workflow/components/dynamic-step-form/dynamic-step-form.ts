@@ -30,6 +30,7 @@ export class DynamicStepForm {
   readonly schema = input<StepFieldSchema[]>([]); // Campos configurados para el estado actual
   readonly disabled = input<boolean>(false); // Bloquea controles en estados finales o carga
   readonly availableEvents = input<WorkflowEventName[]>(['SUBMIT']); // Eventos habilitados en el paso
+  readonly allowedFieldsByEvent = input<Record<WorkflowEventName, string[]>>({}); // Campos permitidos por evento
 
   readonly submitEvent = output<SubmitStepEvent>(); // Emite el evento y el payload construido
 
@@ -102,12 +103,18 @@ export class DynamicStepForm {
 
     const rawValues = this.form.getRawValue() as Record<string, unknown>;
     const payload: Record<string, unknown> = {};
+    const allowedFields = this.allowedFieldsByEvent()[event];
+    const allowedSet = allowedFields ? new Set(allowedFields) : null;
 
     /*
-     * Convertimos valores de campos `number` a número real para que el backend
-     * no rechace strings numéricos ni `NaN` con un 400 Bad Request.
+     * Convertimos valores de campos `number` a número real y filtramos campos
+     * no asociados al evento cuando el paso define restricciones por acción.
      */
     for (const field of this.schema()) {
+      if (allowedSet && !allowedSet.has(field.name)) {
+        continue;
+      }
+
       const raw = rawValues[field.name];
 
       if (raw === '' || raw === null || raw === undefined) {

@@ -66,6 +66,19 @@ export class WorkflowRunnerPage {
     return [];
   });
 
+  /* Limita qué campos entran al payload según el evento cuando el paso tiene acciones excluyentes. */
+  readonly allowedFieldsByEvent = computed<Record<WorkflowEventName, string[]>>(() => {
+    const state = this.instance()?.currentState;
+    if (state === 'IN_PROGRESS') {
+      const restrictedFields: Record<WorkflowEventName, string[]> = {
+        RESOLVE: ['resolution'],
+        CLOSE: ['closeReason'],
+      };
+      return restrictedFields;
+    }
+    return {};
+  });
+
   /**
    * Actualiza la definición de flujo elegida desde el selector de la cabecera.
    * @param definitionId Identificador del flujo seleccionado.
