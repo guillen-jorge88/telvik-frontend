@@ -11,6 +11,8 @@ import {
 } from '../../components/dynamic-step-form/dynamic-step-form';
 import { WorkflowHistory } from '../../components/workflow-history/workflow-history';
 
+export type WorkflowDefinitionId = 'approval-request' | 'support-ticket';
+
 /**
  * Orquesta la ejecución de instancias de flujo en el frontend:
  * crea instancias, carga el esquema del paso actual, despacha eventos y actualiza el historial.
@@ -25,6 +27,7 @@ export class WorkflowRunnerPage {
   /* Inyectamos el servicio HTTP y gestionamos el estado de pantalla con signals. */
   private readonly workflowApi = inject(WorkflowApi);
 
+  readonly selectedDefinitionId = signal<WorkflowDefinitionId>('approval-request'); // Flujo seleccionado para crear instancia
   readonly instance = signal<WorkflowInstance | null>(null); // Instancia activa del flujo
   readonly stepSchema = signal<StepFieldSchema[]>([]); // Campos correspondientes al estado actual
   readonly history = signal<TransitionLog[]>([]); // Historial de transiciones de la instancia
@@ -34,7 +37,12 @@ export class WorkflowRunnerPage {
   /* Bloquea nuevas acciones si la instancia ya alcanzó un estado terminal. */
   readonly isFinalState = computed(() => {
     const current = this.instance()?.currentState;
-    return current === 'APPROVED' || current === 'REJECTED';
+    return (
+      current === 'APPROVED' ||
+      current === 'REJECTED' ||
+      current === 'RESOLVED' ||
+      current === 'CLOSED'
+    );
   });
 
   /* Determina qué eventos mostrar según el estado actual de la instancia. */
@@ -49,11 +57,28 @@ export class WorkflowRunnerPage {
     if (state === 'SUBMITTED') {
       return ['APPROVE', 'REJECT'];
     }
-    return ['SUBMIT'];
+    if (state === 'OPEN') {
+      return ['START'];
+    }
+    if (state === 'IN_PROGRESS') {
+      return ['RESOLVE', 'CLOSE'];
+    }
+    return [];
   });
 
   /**
-   * Crea una nueva instancia de `approval-request` y consulta su esquema e historial.
+   * Actualiza la definición de flujo elegida desde el selector de la cabecera.
+   * @param definitionId Identificador del flujo seleccionado.
+   * @returns Nada (`void`).
+   */
+  onSelectDefinition(definitionId: string): void {
+    if (definitionId === 'support-ticket' || definitionId === 'approval-request') {
+      this.selectedDefinitionId.set(definitionId);
+    }
+  }
+
+  /**
+   * Crea una nueva instancia del flujo seleccionado y consulta su esquema e historial.
    * @returns Nada (`void`).
    */
   createNewInstance(): void {
@@ -61,7 +86,7 @@ export class WorkflowRunnerPage {
     this.errorMessage.set(null);
 
     this.workflowApi
-      .createInstance('approval-request')
+      .createInstance(this.selectedDefinitionId())
       .pipe(finalize(() => this.loading.set(false)))
       .subscribe({
         next: (created) => {

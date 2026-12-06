@@ -1,9 +1,21 @@
 <section class="workflow-page">
   <header class="header">
     <h1>Telvik Workflow Runner</h1>
-    <button type="button" [disabled]="loading()" (click)="createNewInstance()">
-      Nueva instancia (approval-request)
-    </button>
+    <div class="header-actions">
+      <select
+        aria-label="Definición de flujo"
+        class="flow-select"
+        [value]="selectedDefinitionId()"
+        [disabled]="loading()"
+        (change)="onSelectDefinition($any($event.target).value)"
+      >
+        <option value="approval-request">approval-request</option>
+        <option value="support-ticket">support-ticket</option>
+      </select>
+      <button type="button" [disabled]="loading()" (click)="createNewInstance()">
+        Nueva instancia ({{ selectedDefinitionId() }})
+      </button>
+    </div>
   </header>
 
   @if (errorMessage()) {
@@ -15,6 +27,7 @@
   @if (instance(); as current) {
     <div class="status-card">
       <p><strong>ID:</strong> {{ current.id }}</p>
+      <p><strong>Flujo:</strong> {{ current.definitionId }}</p>
       <p><strong>Estado actual:</strong> {{ current.currentState }}</p>
       @if (isFinalState()) {
         <p class="final-badge">Flujo finalizado: no acepta más eventos.</p>
